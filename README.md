@@ -1,6 +1,10 @@
 # Petal 🌸
 
 [![build](https://github.com/Blacklotus89898/Petal/actions/workflows/build-petal.yaml/badge.svg)](https://github.com/Blacklotus89898/Petal/actions/workflows/build-petal.yaml)
+[![Go 1.26](https://img.shields.io/badge/go-1.26-00ADD8?logo=go)](go.mod)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![image](https://img.shields.io/badge/image-ghcr.io%2Fblacklotus89898%2Fpetal-2496ED?logo=docker)](https://github.com/Blacklotus89898/Petal/pkgs/container/petal)
+[![last commit](https://img.shields.io/github/last-commit/Blacklotus89898/Petal)](https://github.com/Blacklotus89898/Petal/commits/main)
 
 Homelab pipeline orchestrator: a control plane for repo-native CI/CD
 pipelines. **Backstage is the portal; Petal is the orchestrator** — Backstage
@@ -14,6 +18,18 @@ are declarative YAML files committed to the repository being built
 (`.petal/pipelines/*.yaml`) and execute as plain Docker containers;
 GitHub Actions stays the trigger layer; ArgoCD stays the deploy layer;
 OpenObserve (via the existing OTel collector) is the telemetry sink.
+
+## Screenshots
+
+The read-only console: one card per pipeline with its recent pass/fail history,
+and every run with trigger, source commit and duration.
+
+![Petal console: pipeline cards with pass/fail history for tulip ci, homelab validate, tulip backtest and petal docker-image, above a sortable run table](docs/images/petal-console.png)
+
+A run opens into its step graph (ADR 0007) and per-step logs, here Tulip's
+monthly backtest: checkout, build, two universes in parallel, then a summary.
+
+![Run detail: a DAG of petal-checkout, build, compare-4etf and compare-xiu-xbb in parallel, and summary, all succeeded, with each step's container command and log below](docs/images/petal-run.png)
 
 ## Architecture
 
