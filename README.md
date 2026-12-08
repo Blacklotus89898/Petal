@@ -276,7 +276,14 @@ trigger. Reads stay open on the LAN (ADR 0003).
 ### Wiring GitHub Actions → Petal
 
 `.github/workflows/petal-trigger.yaml` sends a signed trigger on every push to
-`main`. To activate:
+`main`. 
+> **Current limits (2026-12):** dormant in this homelab. The trigger payload has
+> no `repo` field, so it only starts pipelines of Petal's own repo; other repos
+> run from cron schedules or Backstage `petal:run`. The workflow targets the
+> `homelab-runner` self-hosted runner, retired with ARC (Homelab ADR 0010), and
+> GitHub-hosted runners cannot reach Petal on the LAN.
+
+To activate:
 
 1. Generate a token: `openssl rand -hex 32`, run Petal with
    `PETAL_TRIGGER_TOKEN=<token>`
