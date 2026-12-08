@@ -1,6 +1,7 @@
 # Petal 🌸
 
 [![build](https://github.com/Blacklotus89898/Petal/actions/workflows/build-petal.yaml/badge.svg)](https://github.com/Blacklotus89898/Petal/actions/workflows/build-petal.yaml)
+[![release](https://img.shields.io/github/v/release/Blacklotus89898/Petal)](https://github.com/Blacklotus89898/Petal/releases)
 [![Go 1.26](https://img.shields.io/badge/go-1.26-00ADD8?logo=go)](go.mod)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 [![image](https://img.shields.io/badge/image-ghcr.io%2Fblacklotus89898%2Fpetal-2496ED?logo=docker)](https://github.com/Blacklotus89898/Petal/pkgs/container/petal)
