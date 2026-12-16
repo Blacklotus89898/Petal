@@ -251,6 +251,24 @@ docker build -t petal .      # or: docker compose -f deploy/compose.yaml up --bu
 
 The container is a distroless static image (~20MB) — no OS packages, no shell.
 
+### Flags
+
+| Flag | Default | What |
+|---|---|---|
+| `-addr` | `:8080` | listen address |
+| `-db` | `data/petal.db` | SQLite run registry |
+| `-data` | the db's directory | root for run logs and workspaces |
+| `-executor` | `stub` | `stub` or `steps` |
+| `-workdir` | `.` | where this repo's pipelines are loaded from |
+| `-workers` | `2` | runs executed at the same time |
+| `-repos` | — | config YAML: repo allowlist and declared schedules |
+| `-secrets` | — | directory of secret files (empty = no secrets) |
+| `-retention` / `-retention-keep` / `-retention-every` | `720h` / `20` / `6h` | prune runs older than this / always keep this many per pipeline / how often |
+| `-ntfy-url` / `-ntfy-topic` | — / `petal` | run notifications (empty URL = off) |
+| `-public-url` | — | console address used in notification links |
+
+Env: `PETAL_API_TOKEN` (mutating API), `PETAL_TRIGGER_TOKEN` (webhook).
+
 ## API
 
 | Method | Path | Description |
@@ -304,6 +322,9 @@ internal/
   runs/                       # SQLite run registry (traceability spine)
   scheduler/                  # worker pool: claim → execute → record
   executor/                   # Executor interface; stub, steps (Docker API)
+  repos/                      # multi-repo checkout, allowlist, declared schedules (ADR 0004)
+  notify/                     # ntfy run notifications (ADR 0008)
+  retention/                  # janitor for old runs and logs (ADR 0009)
 web/                          # Vite + React + Mantine frontend
 .petal/pipelines/             # this repo's own pipelines (dogfood)
 deploy/compose.yaml           # local container run
@@ -319,7 +340,7 @@ docs/adr/                     # architecture decision records
 - [x] **Multi-repo runs** (ADR 0004): `repo@ref` per run, cloned in a throwaway `alpine/git` container, allowlist file (`-repos`), resolved commit recorded
 - [x] **C — senses (metrics)**: `/metrics` from the registry + Homelab scrape + alerts (OTel traces still open)
 - [x] **Declarative schedules**: `schedules:` in the config file, synced at startup (git owns them)
-- [ ] **D — catalog**: ArgoCD/K8s views, scorecards, notifications
+- [ ] **D — catalog**: ArgoCD/K8s views, scorecards
 - [x] **Modular + DAG steps** (ADR 0005): `uses:` step library, `needs` DAG with bounded concurrency, step/run timeouts, cancel API
 - [x] **Step graph + step metrics** (ADR 0007): recorded `plan` per run, live DAG view with per-step status in the console, per-pipeline health strip, `petal_steps_total` / `petal_step_duration_seconds`
 - [x] **Run notifications** (ADR 0008): failed runs → ntfy with a console link; `notify_success: [pipeline]` in the config pushes a pipeline's outputs on success (e.g. Tulip's monthly backtest summary)
