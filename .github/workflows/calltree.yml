@@ -1,0 +1,18 @@
+name: Call graphs
+on:
+  push: {branches: [main]}
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: calltree-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  calltree:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: Blacklotus89898/CallTree@v1
+        with:
+          commit: ${{ github.event_name == 'push' }}
