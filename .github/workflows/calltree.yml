@@ -16,3 +16,4 @@ jobs:
       - uses: Blacklotus89898/CallTree@v1
         with:
           commit: ${{ github.event_name == 'push' }}
+          kb: "true"
